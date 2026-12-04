@@ -2,9 +2,10 @@
 import {createHash} from 'node:crypto';
 
 type Scalar = string | boolean | number | null;
-type Document = Scalar | Document[] | {[key: string]: Document};
+type Document = Scalar | undefined | Document[] | {[key: string]: Document};
 
 function document(value: unknown): Document {
+  if (value === undefined) return undefined;
   if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
   if (typeof value === 'number') {
     if (!Number.isFinite(value)) throw new TypeError('无法记录非有限数');

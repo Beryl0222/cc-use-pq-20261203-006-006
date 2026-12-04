@@ -12,6 +12,31 @@ npm start -- replay examples/catalogue.json /tmp/label-journal.json /tmp/stone-e
 npm run acceptance
 ```
 
+## 空间指引核对（route）
+
+展柜语音/导览稿里的“右边是《潮纹》”这类说法，必须结合编辑提供的展柜展品位置、观众站位与朝向才能判断
+指向哪件作品；同名作品（示例册中 `tide-work` 与 `tide-work-2` 都叫《潮纹》/`Marée`）在相反站位下
+“右边”会指向不同展品。`route` 用同一语料完成中法方位说法抽取（保留原句指示词与 UTF-16 区间）、
+跨段动作状态模拟（同句先转身再报方位时按动作完成后的视角；转身分在上一段时跨段延续状态）、
+观众参照系与作品自身参照系（“它右手边”/`sa droite`）求解，以及相反朝向、作品自身参照、
+跨段插入转身三组对照，并核对中法译文终点是否为同一件作品。
+
+```sh
+npm start -- route examples/spatial/layout.json examples/spatial/routes.json /tmp/spatial-report.json examples/catalogue.json
+```
+
+- `examples/spatial/layout.json` 是编辑确认的布局底稿：展柜、展品槽位与作品朝向、可用站位/朝向、
+  站位不明时的候选集；坐标约定为 x 东 y 北、角度 0°=东逆时针为正、右手方向角=朝向角−90°。
+- `examples/spatial/routes.json` 保留旧入口（`old-entrance`）与另一个参观起点
+  （`north-start`）各自使用的稿件、译稿变体与资格（含与 `catalogue.json` 段落的绑定和
+  `releaseEligible` 登记），并给出跨段配对组与三组对照实验。
+- 报告写出每句的对象/参照系/原文区间、逐段动作与视角轨迹、每个脚本在各候选站位下的终点、
+  中法对照与对照实验行、问题清单和 `answer`（哪条翻译改变最终抵达作品）。站位依据不足时并列给出
+  所有仍可能成立的关系并把 `release.verdict` 置为 `hold`，不使用默认朝向放行。
+- 示例语料的结论：肇事译文为 `MS-TURN-FR-DRAFT/ufd-1`（`À votre droite se trouve «Marée».`），
+  它遗漏了中文 `MS-TURN-ZH` 前一段 `ut-1` 的“请转过身去”，使终点从 `tide-work-2`（西位）
+  变为 `tide-work`（东位）；完整分析见 `docs/spatial-check.md`。
+
 ## 输入和语义范围
 
 册内的展区、文段、实体、来源使用稳定编号。文段按每种语言的讲述顺序输入，同展区必须连续。每个已登记的作者、材质或形制说法关联一个来源版次、一段引文和明确极性；同一属性的不同值允许并存。属性识别使用明确的中法短语，示例包括“作者为”及 `gravé par`。服务支持保留词典之外的普通文字，对已触发但无法唯一定位的说法保留待核，跨句回指和隐含属性不在本版的自动解释范围内。

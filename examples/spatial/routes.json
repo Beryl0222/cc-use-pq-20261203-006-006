@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "layoutRef": "examples/spatial/layout.json#case-T",
+  "startPoints": [
+    {
+      "id": "old-entrance",
+      "label": "旧入口（展柜南侧主入口）",
+      "stanceId": "st-old",
+      "manuscriptId": "MS-OLD-ZH",
+      "translationScriptIds": ["MS-OLD-FR-PUB"],
+      "qualification": {
+        "manuscriptStatus": "active",
+        "required": true,
+        "releaseEligible": true,
+        "reviewer": "editor-01",
+        "note": "旧入口语音稿与现行法文译稿按段绑定；所指东位《潮纹》(tide-work) 在现有中法展签系统中资格齐备：zh z4/z5、fr f4/f5。配置按原登记保留，空间核对不改动资格。",
+        "catalogueRefs": [
+          {"language": "zh", "passageIds": ["z4", "z5"]},
+          {"language": "fr", "passageIds": ["f4", "f5"]}
+        ]
+      },
+      "note": "观众从旧入口站在展柜前（st-old，面向北），听到的第一条“右边是《潮纹》”指向东位 tide-work。"
+    },
+    {
+      "id": "north-start",
+      "label": "另一个参观起点（展柜对面北侧通道）",
+      "stanceId": "st-north",
+      "manuscriptId": "MS-NORTH-ZH",
+      "translationScriptIds": ["MS-NORTH-FR-PUB"],
+      "qualification": {
+        "manuscriptStatus": "active",
+        "required": true,
+        "releaseEligible": false,
+        "reviewer": "editor-01",
+        "note": "北侧起点（绕到展柜对面后）使用同样措辞的另一条语音，实际指向西位借展示例 tide-work-2；现有 catalogue 的 other 展区没有任何中法讲述段，展签资格未齐。此资格按配置原样保留，需编辑补稿后才可出刊。",
+        "catalogueRefs": []
+      },
+      "note": "同一节课在对面站位 st-north（面向南）播放，同一句“右边是《潮纹》”按左右反转指向西位 tide-work-2——即故事里“另一件作品”。"
+    }
+  ],
+  "candidateStartPoints": [
+    {
+      "id": "candidate-unpositioned",
+      "label": "站位未明的入口草稿（候选核对，不默认朝向）",
+      "candidateSetId": "cand-two-sides",
+      "manuscriptId": "MS-AMBIG-ZH",
+      "translationScriptIds": [],
+      "qualification": {
+        "manuscriptStatus": "draft",
+        "required": true,
+        "releaseEligible": false,
+        "reviewer": "editor-01",
+        "note": "草稿只有“右边是《潮纹》”，未写明站位与朝向；按编辑提供的候选集并列核算两种可能关系，在站位补齐前不得放行。",
+        "catalogueRefs": []
+      }
+    }
+  ],
+  "scripts": [
+    {
+      "id": "MS-OLD-ZH",
+      "language": "zh",
+      "kind": "source",
+      "startPoint": "old-entrance",
+      "purpose": "旧入口中文语音原稿（第一条片段）",
+      "segments": [
+        {"id": "zo-1", "text": "欢迎来到旧入口。请站在展柜前，面向展柜。"},
+        {"id": "zo-2", "text": "右边是《潮纹》。"}
+      ]
+    },
+    {
+      "id": "MS-OLD-FR-PUB",
+      "language": "fr",
+      "kind": "translation",
+      "variant": "published-v1",
+      "startPoint": "old-entrance",
+      "purpose": "旧入口现行法文译稿（观众参照系，与中文 1:1）",
+      "segments": [
+        {"id": "fo-1", "text": "Bienvenue à l’entrée ancienne. Tenez-vous devant la vitrine, face à elle."},
+        {"id": "fo-2", "text": "À votre droite se trouve «Marée»."}
+      ]
+    },
+    {
+      "id": "MS-NORTH-ZH",
+      "language": "zh",
+      "kind": "source",
+      "startPoint": "north-start",
+      "purpose": "北侧/对面起点中文语音原稿（另一条同名片段）",
+      "segments": [
+        {"id": "un-1", "text": "这里是北侧参观起点。请面向 T 号展柜。"},
+        {"id": "un-2", "text": "右边是《潮纹》。"}
+      ]
+    },
+    {
+      "id": "MS-NORTH-FR-PUB",
+      "language": "fr",
+      "kind": "translation",
+      "variant": "published-v1",
+      "startPoint": "north-start",
+      "purpose": "北侧起点现行法文译稿（观众参照系，与中文 1:1）",
+      "segments": [
+        {"id": "fn-1", "text": "Vous êtes au point de départ nord. Faites face à la vitrine."},
+        {"id": "fn-2", "text": "À votre droite se trouve «Marée»."}
+      ]
+    },
+    {
+      "id": "MS-TURN-ZH",
+      "language": "zh",
+      "kind": "source",
+      "variant": "split-turn-across-segments",
+      "purpose": "跨段安排：一次转身分在上一段 ut-1，下一段 ut-2 才给指路与作品名",
+      "initialStanceId": "st-old",
+      "segments": [
+        {"id": "ut-1", "text": "请转过身去。"},
+        {"id": "ut-2", "text": "右边是《潮纹》。"}
+      ]
+    },
+    {
+      "id": "MS-TURN-FR-OK",
+      "language": "fr",
+      "kind": "translation",
+      "variant": "merged-faithful",
+      "purpose": "法文二对一合段忠实稿：同句内先转身再指路，动作经过完整",
+      "initialStanceId": "st-old",
+      "segments": [
+        {"id": "utf-1", "text": "Tournez-vous ; à votre droite se trouve «Marée»."}
+      ]
+    },
+    {
+      "id": "MS-TURN-FR-DRAFT",
+      "language": "fr",
+      "kind": "translation",
+      "variant": "draft-omits-turn",
+      "purpose": "法文合段待核稿：把指路和作品名合在一段，却漏掉转身动作（疑似改变终点的翻译）",
+      "initialStanceId": "st-old",
+      "segments": [
+        {"id": "ufd-1", "text": "À votre droite se trouve «Marée»."}
+      ]
+    },
+    {
+      "id": "MS-ART-ZH",
+      "language": "zh",
+      "kind": "probe",
+      "variant": "artwork-self-frame",
+      "purpose": "作品自身参照对照语料：原句用“它右手边”，参照作品朝向",
+      "initialStanceId": "st-old",
+      "segments": [
+        {"id": "ua-0", "text": "展柜东侧的《潮纹》是成套篆印。"},
+        {"id": "ua-1", "text": "它右手边是另一件《潮纹》。"}
+      ]
+    },
+    {
+      "id": "MS-ART-FR",
+      "language": "fr",
+      "kind": "probe",
+      "variant": "artwork-self-frame",
+      "purpose": "作品自身参照对照语料：法文用“À sa droite”，所属参照为作品",
+      "initialStanceId": "st-old",
+      "segments": [
+        {"id": "uaf-0", "text": "La «Marée» du côté est est une suite de sceaux."},
+        {"id": "uaf-1", "text": "À sa droite se trouve l’autre «Marée»."}
+      ]
+    },
+    {
+      "id": "MS-AMBIG-ZH",
+      "language": "zh",
+      "kind": "source",
+      "variant": "unpositioned-draft",
+      "purpose": "没有明确站位的草稿：同一指路句需在候选站位上并列核算",
+      "initialCandidateSetId": "cand-two-sides",
+      "segments": [
+        {"id": "uam-1", "text": "右边是《潮纹》。"}
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "C-OLD",
+      "label": "旧入口稿件：中文原稿 vs 现行法文译稿",
+      "zhScript": "MS-OLD-ZH",
+      "frScript": "MS-OLD-FR-PUB",
+      "stanceId": "st-old",
+      "groups": [
+        {"id": "G-OLD-1", "zh": ["zo-1"], "fr": ["fo-1"]},
+        {"id": "G-OLD-2", "zh": ["zo-2"], "fr": ["fo-2"]}
+      ]
+    },
+    {
+      "id": "C-NORTH",
+      "label": "北侧起点稿件：中文原稿 vs 现行法文译稿",
+      "zhScript": "MS-NORTH-ZH",
+      "frScript": "MS-NORTH-FR-PUB",
+      "stanceId": "st-north",
+      "groups": [
+        {"id": "G-NORTH-1", "zh": ["un-1"], "fr": ["fn-1"]},
+        {"id": "G-NORTH-2", "zh": ["un-2"], "fr": ["fn-2"]}
+      ]
+    },
+    {
+      "id": "C-TURN-OK",
+      "label": "跨段转身安排核对：中文两段（转身在上段）vs 法文合段忠实稿",
+      "zhScript": "MS-TURN-ZH",
+      "frScript": "MS-TURN-FR-OK",
+      "stanceId": "st-old",
+      "groups": [
+        {
+          "id": "G-TURN-MERGE-OK",
+          "zh": ["ut-1", "ut-2"],
+          "fr": ["utf-1"],
+          "note": "二对一配对：中文把一次转身分在上一段，法文把转身、指路和作品名合在同一段；须按完整动作经过核对"
+        }
+      ]
+    },
+    {
+      "id": "C-TURN-DRAFT",
+      "label": "跨段转身安排核对：中文两段 vs 法文合段待核稿（遗漏转身）",
+      "zhScript": "MS-TURN-ZH",
+      "frScript": "MS-TURN-FR-DRAFT",
+      "stanceId": "st-old",
+      "groups": [
+        {
+          "id": "G-TURN-MERGE-DRAFT",
+          "zh": ["ut-1", "ut-2"],
+          "fr": ["ufd-1"],
+          "note": "二对一配对：法文合段只合并了指路与作品名，未携带前段的转身动作"
+        }
+      ]
+    }
+  ],
+  "contrastCases": [
+    {
+      "id": "CC-OPP",
+      "axis": "opposite-orientation",
+      "description": "用同一语料中的“右边是《潮纹》/À votre droite se trouve «Marée»”在旧入口与展柜对面两个相反朝向重放。",
+      "scriptId": "MS-OLD-ZH",
+      "segmentId": "zo-2",
+      "baselineScriptId": "MS-OLD-FR-PUB",
+      "baselineSegmentId": "fo-2",
+      "stanceIds": ["st-old", "st-north"]
+    },
+    {
+      "id": "CC-ART-ZH",
+      "axis": "artwork-self",
+      "description": "中文“它右手边”参照作品自身朝向（锚定东位 tide-work，正面朝南），与同一站位的观众“右边”基线对照。",
+      "scriptId": "MS-ART-ZH",
+      "segmentId": "ua-1",
+      "anchorWorkId": "tide-work",
+      "baselineScriptId": "MS-OLD-ZH",
+      "baselineSegmentId": "zo-2",
+      "baselineStanceId": "st-old"
+    },
+    {
+      "id": "CC-ART-FR",
+      "axis": "artwork-self",
+      "description": "法文“À sa droite”按作品自身朝向（锚定 tide-work）解释，与“À votre droite”观众参照基线对照。",
+      "scriptId": "MS-ART-FR",
+      "segmentId": "uaf-1",
+      "anchorWorkId": "tide-work",
+      "baselineScriptId": "MS-OLD-FR-PUB",
+      "baselineSegmentId": "fo-2",
+      "baselineStanceId": "st-old"
+    },
+    {
+      "id": "CC-TURN",
+      "axis": "cross-segment-turn",
+      "description": "跨段插入一次转身：无转身基线、中文跨段完整经过、法文合段忠实稿与遗漏转身的待核稿四点对照。",
+      "comparisonId": "C-TURN-DRAFT"
+    }
+  ]
+}

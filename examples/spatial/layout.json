@@ -1,0 +1,76 @@
+{
+  "provenance": {
+    "providedBy": "展柜编辑 editor-01（位置测量与朝向登记）",
+    "status": "editor-confirmed",
+    "note": "本文件是策展核对使用的实际布局底稿：展柜上的展品位置、可用站位与朝向由编辑按现场测量提供；未注明站位的稿件使用 candidateSets 中的候选，不设默认朝向。坐标为平面示意（米），角度约定见 coordinateSystem。"
+  },
+  "coordinateSystem": {
+    "axis": "平面坐标 x 向东、y 向北，单位米；展柜中心为原点",
+    "angleZero": "角度 0° = +x（东）",
+    "positiveRotation": "逆时针为正：北=90°，西=180°，南=270°",
+    "rightOfFacing": "面朝角 θ 的观众/作品，其右手方向角 = θ - 90°（例：面向北 90° 时右手为东 0°；面向南 270° 时右手为西 180°）"
+  },
+  "sideDeadZoneDegrees": 2,
+  "viewConeDegrees": 170,
+  "cases": [
+    {
+      "id": "case-T",
+      "label": "T 号岛式展柜（潮纹柜），长轴东西向，双面可看",
+      "center": {"x": 0, "y": 0},
+      "length": 3.6,
+      "depth": 1.8
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-east",
+      "caseId": "case-T",
+      "workId": "tide-work",
+      "label": "T 柜东位：《潮纹》（又名《潮纹印》），成套篆印，罗岑",
+      "position": {"x": 1.2, "y": 0.0},
+      "orientation": {
+        "frontAngle": 270,
+        "note": "印面/作品正面朝南侧旧入口方向；现有中法展签 z4/z5、f4/f5 对应此件（seal 展区）"
+      }
+    },
+    {
+      "id": "slot-west",
+      "caseId": "case-T",
+      "workId": "tide-work-2",
+      "label": "T 柜西位：借展示例《潮纹》（Marée），与东位同名",
+      "position": {"x": -1.2, "y": 0.0},
+      "orientation": {
+        "frontAngle": 90,
+        "note": "借展件正面朝北侧（展柜对面）通道；现有 catalogue 的 other 展区下尚未登记中法展签段落"
+      }
+    }
+  ],
+  "stances": [
+    {
+      "id": "st-old",
+      "label": "旧入口站位：展柜南侧正中，距柜心约 2.8 米",
+      "position": {"x": 0, "y": -2.8},
+      "facingAngle": 90,
+      "caseId": "case-T",
+      "side": "south",
+      "note": "观众从旧入口进入后站在展柜前，面向北看柜"
+    },
+    {
+      "id": "st-north",
+      "label": "展柜对面站位（北侧参观起点）：展柜北侧正中，距柜心约 2.8 米",
+      "position": {"x": 0, "y": 2.8},
+      "facingAngle": 270,
+      "caseId": "case-T",
+      "side": "north",
+      "note": "绕到展柜对面后或从北侧起点进入时使用，面向南看柜"
+    }
+  ],
+  "candidateSets": [
+    {
+      "id": "cand-two-sides",
+      "label": "未明确站位时的两个候选：旧入口南侧 / 展柜对面北侧",
+      "stanceIds": ["st-old", "st-north"],
+      "note": "同一句“右边是《潮纹》”在两个候选站位分别指向东位 tide-work 与西位 tide-work-2；依据不足时必须并列给出，不得任选其一放行"
+    }
+  ]
+}

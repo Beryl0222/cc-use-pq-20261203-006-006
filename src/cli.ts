@@ -11,6 +11,8 @@ import {concordance} from './review/concordance.js';
 import {search} from './linguistics/search.js';
 import {compareEditions, edition, type Edition} from './review/edition.js';
 import {emptyJournal, head, readJournal, record} from './review/journal.js';
+import {readLayout, readRoutes} from './spatial/model.js';
+import {evaluateSpatial} from './spatial/evaluate.js';
 
 async function loadEdition(file: string, ruleFile?: string) {
   const [bundle, configuration] = await Promise.all([inputFile(file), ruleFile ? inputFile(ruleFile) : {}]);
@@ -115,6 +117,34 @@ const commands = {
     await outputFile(destination, result);
     return {sourceHash: result.sourceHash, misses: result.misses.length};
   },
+
+  async route(args: string[]) {
+    count(args, 3, 1);
+    const [layoutFile, routesFile, destination, catalogueFile] = args;
+    differentPath(destination, layoutFile, routesFile, catalogueFile);
+    const layout = readLayout(await inputFile(layoutFile));
+    const routes = readRoutes(await inputFile(routesFile), layout);
+    const catalogue = catalogueFile ? readCatalogue(await inputFile(catalogueFile)) : undefined;
+    const report = evaluateSpatial(layout, routes, catalogue);
+    await outputFile(destination, report);
+    return {
+      reportHash: report.reportHash,
+      spatialVerdict: report.release.spatialVerdict,
+      publicationVerdict: report.release.publicationVerdict,
+      answer: report.answer ? {
+        comparison: report.answer.comparisonId,
+        culpritScript: report.answer.culpritScriptId,
+        culpritSegment: report.answer.culpritSegmentRawId,
+        intendedWork: report.answer.intendedWorkId,
+        translatedWork: report.answer.translatedWorkId,
+      } : null,
+      mismatches: report.comparisons.filter(c => !c.endpointMatch).map(c => ({
+        comparison: c.id, zhScript: c.zhScript, frScript: c.frScript,
+        zhWork: c.mismatch?.zhWorkId ?? null, frWork: c.mismatch?.frWorkId ?? null,
+      })),
+      blocked: report.release.blocked,
+    };
+  },
 };
 
 const usage = {
@@ -126,6 +156,7 @@ const usage = {
   assess: 'assess BOOK EXAMPLES REPORT [RULES]',
   search: 'search BOOK QUERY REPORT [RULES]',
   concordance: 'concordance BOOK JOURNAL WORKS REPORT [RULES]',
+  route: 'route LAYOUT ROUTES REPORT [CATALOGUE]',
 };
 
 export async function main(args: string[]) {
